@@ -1,0 +1,23 @@
+# Terraform state, plans and private inputs
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+cost-overrides.json
+.terraform/
+*.tfplan
+plan.out
+plan.json
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.tfstate.lock.info
+crash.*.log
+
+# Local macOS artifacts
+.DS_Store
+
+.agents/
+.history/

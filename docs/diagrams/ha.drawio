@@ -1,0 +1,146 @@
+<mxfile host="Electron" modified="2026-12-27T12:30:34Z" version="26.0.0">
+  <diagram id="ha" name="High availability">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1320" pageHeight="780" pageScale="1" background="#FFFFFF" guides="1" connect="1" arrows="1" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sheet" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1.5;fontFamily=Helvetica;fontSize=16;fontColor=#102E4A;spacing=4;rounded=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1320" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="&lt;span style=&quot;font-size:30px&quot;&gt;Claude on Azure   /   High availability&lt;/span&gt;" style="text;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#102E4A;spacing=4;align=left;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="970" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mode" value="02     HA  +  ROUTING" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#102E4A;strokeColor=none;strokeWidth=1.5;fontFamily=Helvetica;fontSize=15;fontColor=#FFFFFF;spacing=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="20" width="220" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="dnsband" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F4F0FA;strokeColor=#D3C4E8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=16;fontColor=#102E4A;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="1240" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="resolver" value="&lt;b&gt;DNS lookup&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Client resolver&lt;/span&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7553A3;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#102E4A;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="60" y="105" width="210" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="dns" value="&lt;b&gt;Public DNS zone&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Shared name / CNAME&lt;/span&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7553A3;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#102E4A;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="380" y="105" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="answer" value="&lt;b&gt;DNS answer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;The client resolves one healthy regional endpoint.&lt;/span&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7553A3;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#102E4A;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="800" y="105" width="460" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="resolve" value="" edge="1" source="resolver" target="dns" style="edgeStyle=none;rounded=1;html=1;strokeColor=#7553A3;strokeWidth=2.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=14;fontStyle=1;fontColor=#7553A3;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=12;dashed=1;dashPattern=4 3;" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lookup" value="" edge="1" source="dns" target="answer" style="edgeStyle=none;rounded=1;html=1;strokeColor=#7553A3;strokeWidth=2.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=14;fontStyle=1;fontColor=#7553A3;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=12;dashed=1;dashPattern=4 3;" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="caller-title" value="CLIENT" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fontColor=#465F75;spacing=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="205" width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="routing-title" value="DNS ROUTING ONLY" style="text;whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontStyle=1;fontSize=14;fontColor=#7553A3;align=center;" vertex="1" parent="1">
+          <mxGeometry x="260" y="205" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tm" value="&lt;b&gt;Traffic Manager&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Performance routing&lt;br&gt;Health and latency&lt;br&gt;&lt;b&gt;DNS only&lt;/b&gt;&lt;/span&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F4F0FA;strokeColor=#7553A3;strokeWidth=2;fontFamily=Helvetica;fontSize=18;fontColor=#102E4A;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="260" y="340" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="query" value="DNS" edge="1" source="client" target="tm" style="edgeStyle=none;html=1;strokeColor=#7553A3;strokeWidth=2;startArrow=block;endArrow=block;dashed=1;dashPattern=4 3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#7553A3;fontSize=13;fontStyle=1;labelBackgroundColor=#FFFFFF;" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="select-swc" value="" edge="1" source="tm" target="app-swc" style="edgeStyle=none;rounded=1;html=1;strokeColor=#7553A3;strokeWidth=2;dashed=1;dashPattern=4 3;endArrow=open;exitX=1;exitY=0.25;entryX=0;entryY=0.75;" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="select-eus" value="" edge="1" source="tm" target="app-eus" style="edgeStyle=none;rounded=1;html=1;strokeColor=#7553A3;strokeWidth=2;dashed=1;dashPattern=4 3;endArrow=open;exitX=1;exitY=0.75;entryX=0;entryY=0.25;" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="backend-title" value="EXISTING FOUNDRY ACCOUNTS" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fontColor=#465F75;spacing=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="205" width="260" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="&lt;b&gt;Claude client&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;User or workload&lt;br&gt;Microsoft Entra token&lt;br&gt;Model alias&lt;/span&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#94A9BB;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#102E4A;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="20" y="340" width="180" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="model-swc" value="&lt;b&gt;Sweden Central&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Claude deployment&lt;br&gt;&lt;b&gt;First choice&lt;/b&gt;&lt;/span&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E2F6F0;strokeColor=#007865;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#102E4A;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="260" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="model-eus" value="&lt;b&gt;East US&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Claude deployment&lt;br&gt;&lt;b&gt;Failover&lt;/b&gt;&lt;/span&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2DD;strokeColor=#AA550E;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#102E4A;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="430" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="listener-title" value="REGIONAL HTTPS LISTENERS" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fontColor=#465F75;spacing=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="205" width="240" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway-title" value="LOCAL AI GATEWAYS" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fontColor=#465F75;spacing=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="205" width="230" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="region-swc" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#D6E3F0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=16;fontColor=#102E4A;spacing=4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="500" y="250" width="510" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="app-swc" value="&lt;b&gt;Application Gateway&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Sweden Central&lt;br&gt;Public IP / TLS listener&lt;/span&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1267B3;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#102E4A;spacing=4;" vertex="1" parent="region-swc">
+          <mxGeometry x="10" y="10" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="gw-swc" value="&lt;b&gt;Azure AI Gateway&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Sweden Central&lt;br&gt;Alias access / routing&lt;/span&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEEFF;strokeColor=#1267B3;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#102E4A;spacing=4;" vertex="1" parent="region-swc">
+          <mxGeometry x="280" y="10" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="tls-swc" value="TLS" edge="1" source="app-swc" target="gw-swc" style="edgeStyle=none;rounded=1;html=1;strokeColor=#1267B3;strokeWidth=2.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=14;fontStyle=1;fontColor=#1267B3;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=12;" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="entry-swc" value="" edge="1" source="client" target="app-swc" style="edgeStyle=none;rounded=1;html=1;strokeColor=#1267B3;strokeWidth=2.5;endArrow=block;endFill=1;exitX=1;exitY=0.25;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=14;fontStyle=1;fontColor=#1267B3;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=12;" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="370" />
+              <mxPoint x="230" y="315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="same-swc" value="" edge="1" source="gw-swc" target="model-swc" style="edgeStyle=none;rounded=1;html=1;strokeColor=#007865;strokeWidth=2.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=14;fontStyle=1;fontColor=#007865;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=12;" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="region-eus" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#D6E3F0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=16;fontColor=#102E4A;spacing=4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="500" y="420" width="510" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="app-eus" value="&lt;b&gt;Application Gateway&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;East US&lt;br&gt;Public IP / TLS listener&lt;/span&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1267B3;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#102E4A;spacing=4;" vertex="1" parent="region-eus">
+          <mxGeometry x="10" y="10" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="gw-eus" value="&lt;b&gt;Azure AI Gateway&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;East US&lt;br&gt;Alias access / routing&lt;/span&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEEFF;strokeColor=#1267B3;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#102E4A;spacing=4;" vertex="1" parent="region-eus">
+          <mxGeometry x="280" y="10" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="tls-eus" value="TLS" edge="1" source="app-eus" target="gw-eus" style="edgeStyle=none;rounded=1;html=1;strokeColor=#1267B3;strokeWidth=2.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=14;fontStyle=1;fontColor=#1267B3;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=12;" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="entry-eus" value="" edge="1" source="client" target="app-eus" style="edgeStyle=none;rounded=1;html=1;strokeColor=#1267B3;strokeWidth=2.5;endArrow=block;endFill=1;exitX=1;exitY=0.75;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=14;fontStyle=1;fontColor=#1267B3;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=12;" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="430" />
+              <mxPoint x="230" y="485" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="same-eus" value="" edge="1" source="gw-eus" target="model-eus" style="edgeStyle=none;rounded=1;html=1;strokeColor=#AA550E;strokeWidth=2.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=14;fontStyle=1;fontColor=#AA550E;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=12;dashed=1;dashPattern=4 3;" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="east-to-sweden" value="" edge="1" source="gw-eus" target="model-swc" style="edgeStyle=none;rounded=1;html=1;strokeColor=#007865;strokeWidth=2.5;endArrow=block;endFill=1;exitX=1;exitY=0.18;entryX=0;entryY=0.82;exitPerimeter=0;entryPerimeter=0;fontSize=14;fontStyle=1;fontColor=#007865;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=12;" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sweden-to-east" value="" edge="1" source="gw-swc" target="model-eus" style="edgeStyle=none;rounded=1;html=1;strokeColor=#AA550E;strokeWidth=2.5;endArrow=block;endFill=1;exitX=1;exitY=0.82;entryX=0;entryY=0.18;exitPerimeter=0;entryPerimeter=0;fontSize=14;fontStyle=1;fontColor=#AA550E;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=12;dashed=1;dashPattern=4 3;" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="key-0" value="DNS lookup only" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F4F0FA;strokeColor=none;strokeWidth=1.5;fontFamily=Helvetica;fontSize=15;fontColor=#7553A3;spacing=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="565" width="295" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="key-1" value="HTTPS + Entra token" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EBF4FF;strokeColor=none;strokeWidth=1.5;fontFamily=Helvetica;fontSize=15;fontColor=#1267B3;spacing=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="355" y="565" width="295" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="key-2" value="Preferred model route" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E2F6F0;strokeColor=none;strokeWidth=1.5;fontFamily=Helvetica;fontSize=15;fontColor=#007865;spacing=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="565" width="295" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="key-3" value="Model failover" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2DD;strokeColor=none;strokeWidth=1.5;fontFamily=Helvetica;fontSize=15;fontColor=#AA550E;spacing=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="985" y="565" width="295" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note-1" value="&lt;b&gt;Gateway identity&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Each AI Gateway uses its own managed&lt;br&gt;identity for both Foundry accounts.&lt;/span&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F6F8FB;strokeColor=#D6E3F0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#102E4A;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="630" width="610" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="note-2" value="&lt;b&gt;Application Insights&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;OTLP export to an existing component&lt;br&gt;linked to Log Analytics. No payloads.&lt;/span&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F6F8FB;strokeColor=#D6E3F0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#102E4A;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="670" y="630" width="610" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="Traffic Manager probes both listeners and answers DNS queries. The client sends HTTPS directly to the selected Application Gateway." style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Helvetica;fontSize=15;fontColor=#465F75;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="740" width="1240" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,34 @@
+# Existing Application Insights with Log Analytics and OTLP enabled.
+application_insights_id = "REPLACE-full-application-insights-component-arm-id"
+# Copy to terraform.tfvars. Replace every REPLACE- value before planning.
+# Keep the existing gateway_name. Without ha_edge this deploys regional gateways only.
+east_us_gateway_name  = "REPLACE-east-us-gateway-name"
+mode                  = "ha"
+create_resource_group = false
+resource_group_id     = "REPLACE-full-resource-group-arm-id"
+gateway_name          = "REPLACE-gateway-name"
+# Apply optional workspace budgets separately, after gateway creation.
+cost_limit = null
+
+outbound_audience   = "https://cognitiveservices.azure.com/"
+foundry_role_name   = "REPLACE-foundry-role"
+model_endpoints     = [] # Optional overrides. Empty omits the field.
+supported_endpoints = ["/anthropic/v1/messages"]
+
+# Keep map keys stable. Each name is the value clients send.
+# Each backend value is the name of an existing deployment in that region's account.
+# For one model, remove fast.
+aliases = {
+  chat = {
+    name     = "REPLACE-chat-alias"
+    backends = { swc = "REPLACE-swc-chat-deployment-name", eus = "REPLACE-eus-chat-deployment-name" }
+  }
+  fast = { name = "REPLACE-fast-alias", backends = { swc = "REPLACE-swc-fast-deployment-name", eus = "REPLACE-eus-fast-deployment-name" } }
+}
+
+# Existing Foundry accounts, in Sweden Central (swc) and East US (eus).
+# Use the full ARM ID. Terraform does not create or change these accounts or their deployments.
+foundry = {
+  swc = { account_id = "REPLACE-full-swc-foundry-account-arm-id" }
+  eus = { account_id = "REPLACE-full-eus-foundry-account-arm-id" }
+}
