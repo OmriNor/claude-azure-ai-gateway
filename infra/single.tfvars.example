@@ -6,7 +6,7 @@ mode                  = "single"
 create_resource_group = false
 resource_group_id     = "REPLACE-full-resource-group-arm-id"
 gateway_name          = "REPLACE-gateway-name"
-# Apply optional workspace budgets separately, after gateway creation.
+# Optional from the first deployment. For US$10 per identity per month, use { amount = 10, period = "month" }.
 cost_limit = null
 
 outbound_audience   = "https://cognitiveservices.azure.com/"

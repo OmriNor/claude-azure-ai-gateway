@@ -128,7 +128,7 @@ variable "gateway_name" {
 }
 
 variable "cost_limit" {
-  description = "Optional USD budget per Entra identity across the gateway's default workspace."
+  description = "Optional USD budget per Entra identity on each gateway's default workspace. Set it on the first deployment or later. Null leaves workspace policies unchanged."
   type = object({
     amount         = number
     period         = string

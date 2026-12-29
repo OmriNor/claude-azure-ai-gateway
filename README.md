@@ -1,10 +1,14 @@
 # Claude on Azure AI Gateway
 
-Terraform connects a dedicated Azure AI Gateway to existing Claude deployments. Clients use the alias name and authenticate with Microsoft Entra ID.
+Terraform connects a dedicated Azure AI Gateway to existing Claude deployments.  
+Clients use the alias name and authenticate with Microsoft Entra ID.
 
-This project uses Sweden Central and East US because Microsoft Foundry supports Anthropic Claude models in both regions. Before deployment, confirm that [your model version and deployment type are available](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-from-partners#region-availability-by-deployment-type) in both regions.
+This project uses Sweden Central and East US because Microsoft Foundry supports Anthropic Claude models in both regions.  
+Before deployment, confirm that [your model version and deployment type are available](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-from-partners#region-availability-by-deployment-type) in both regions.
 
-Start with [one gateway](#1-first-deployment-single) in Sweden Central. It can route model requests to both Foundry regions, but it cannot survive a gateway outage. To add a second entry point and automatic DNS routing, [upgrade the same deployment to HA](#2-upgrade-to-high-availability-ha).
+Start with [one gateway](#1-first-deployment-single) in Sweden Central.  
+It can route model requests to both Foundry regions, but it cannot survive a gateway outage.  
+To add a second entry point and automatic DNS routing, [upgrade the same deployment to HA](#2-upgrade-to-high-availability-ha).
 
 ## 1. First deployment: single
 
@@ -35,7 +39,11 @@ export ARM_SUBSCRIPTION_ID="$(az account show --query id -o tsv)"
 cp -n infra/single.tfvars.example infra/terraform.tfvars
 ```
 
-Keep `mode = "single"`. Replace every `REPLACE-` value in `infra/terraform.tfvars`. Set `foundry_role_name = "Cognitive Services User"`. Choose stable alias keys and a unique gateway name. Leave `cost_limit = null` for the first deployment. Plan an optional [monthly budget](#cost-limit-example) separately after the gateway exists.
+Keep `mode = "single"`.  
+Replace every `REPLACE-` value in `infra/terraform.tfvars`.  
+Set `foundry_role_name = "Cognitive Services User"`.  
+Choose stable alias keys and a unique gateway name.  
+Leave `cost_limit = null` (the default) for no budget, or set a [monthly budget](#cost-limit-example) before the first `terraform plan`.
 
 Initialize Terraform and review the proposed changes:
 
@@ -49,6 +57,8 @@ terraform -chdir=infra show single.tfplan
 ### Review the saved plan
 
 Expect one AI Gateway, both regional model registrations, aliases, role assignments and a telemetry exporter. Terraform must not create, import or replace Foundry accounts, projects, deployments or monitoring destinations.
+
+If you set `cost_limit`, also expect a `cost_limit` action on the default workspace. During the same apply, Terraform creates the gateway, reads the workspace policies and sets the budget.
 
 Apply only the saved plan that the reviewer approved. If the plan changes, repeat the review.
 
@@ -72,7 +82,7 @@ Use the returned hostname over HTTPS. Terraform does not manage client access. G
 
 Keep the original state, resource group, `gateway_name`, alias keys and Foundry inputs. Confirm a clean plan before changing anything. Do not copy a new example over your existing inputs.
 
-Keep `cost_limit = null` during this upgrade. If Terraform already manages a budget, stop and review the policy transition separately. Do not remove an existing policy action to make the plan pass. The plan gate accepts only one initial budget write at a time, not a combined gateway and policy deployment.
+Keep your existing `cost_limit` setting during the upgrade. If you set a budget, Terraform applies the same limit to the new gateway. Each gateway tracks spending separately.
 
 | Prepare | What you need |
 | --- | --- |
@@ -93,7 +103,7 @@ terraform -chdir=infra plan -out=regional.tfplan
 terraform -chdir=infra show regional.tfplan
 ```
 
-Review each upgrade plan before applying it. For the regional plan, allow only the new gateway, its child resources and its role assignments. Stop if the plan replaces the original gateway or changes its grants. After approval, apply the saved plan.
+Review each upgrade plan before applying it. For the regional plan, expect only the new gateway, its child resources, its role assignments and the optional workspace budget. Stop if the plan replaces the original gateway or changes its grants. After approval, apply the saved plan.
 
 ```sh
 terraform -chdir=infra apply regional.tfplan
@@ -152,7 +162,7 @@ To return to one gateway, move clients back to the Sweden Central hostname first
 
 ## Cost limit example
 
-Both deployment templates leave budgets off. The optional example below gives each Entra identity one US$10 monthly budget across all aliases on a gateway. If a caller spends US$7 on `chat`, that caller has US$3 left for `fast` and all other aliases combined. Set `cost_limit` next to `gateway_name`, outside `aliases`:
+You can set a budget on the first deployment or add one later. In `infra/terraform.tfvars`, replace `cost_limit = null` with the following line to give each Entra identity US$10 per month across all aliases on a gateway. If a caller spends US$7 on `chat`, that caller has US$3 left for `fast` and all other aliases combined.
 
 ```hcl
 cost_limit = { amount = 10, period = "month" }
@@ -194,3 +204,30 @@ The file replaces all same-tenant identity overrides on this budget. Use `[]` to
 ## Reference
 
 See [Architecture and validation limits](docs/ARCHITECTURE.md#validation-limits), [Configuration](docs/CONFIGURATION.md) and [Monitoring](docs/monitoring.md).
+
+## Configure Claude Code
+
+Run `az login` on the client. Merge this example into `~/.claude/settings.json`. The helper uses Azure CLI to get a [Microsoft Entra token](https://ai.gateway.azure.com/docs/security/authenticate-entra) without storing it in the file.
+
+```json
+{
+  "apiKeyHelper": "az account get-access-token --scope https://ai.gateway.azure.com/Data.All --query accessToken -o tsv",
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://<gateway-hostname>/default/models/anthropic",
+    "ANTHROPIC_MODEL": "<sonnet-alias>",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "<sonnet-alias>",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "<haiku-alias>",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "<opus-alias>",
+    "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1"
+  },
+  "modelOverrides": {
+    "claude-haiku-5-5": "<haiku-alias>",
+    "claude-sonnet-5-5": "<sonnet-alias>",
+    "claude-opus-5-5": "<opus-alias>"
+  }
+}
+```
+
+Use the hostname from `terraform -chdir=infra output -raw gateway_hostname` or the shared HA hostname. Replace the alias placeholders with names from `terraform -chdir=infra output alias_names`, not resource IDs.
+
+`modelOverrides` maps Claude model IDs to gateway aliases. Adjust the IDs to match your model versions, remove unused mappings and restart Claude Code.

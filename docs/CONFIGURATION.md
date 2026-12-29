@@ -59,7 +59,7 @@ Aliases can share a deployment. Use the same letter case for a deployment name i
 
 ## Budget
 
-The `cost_limit` input sets a spending limit for each Entra identity. With `null`, Terraform sends no policy update. It does not clear a budget that Azure already stores.
+Set `cost_limit` on the first deployment or later to limit spending per Entra identity. For example, `cost_limit = { amount = 10, period = "month" }` sets a monthly limit of US$10. With the default value of `null`, Terraform sends no policy update. It does not clear a budget that Azure already stores.
 
 | Field | Rule |
 |---|---|
@@ -71,7 +71,7 @@ How the budget behaves:
 
 - The limit applies to the default workspace and counts each caller identity separately across all aliases. In `ha` mode, both gateways receive the same limit.
 - Terraform writes the limit as a workspace policy with a PATCH call. It requires `workspace_name = "default"`.
-- If the workspace already has a different policy, the plan stops. Only the gateway budget and its same-tenant overrides can be replaced.
+- For a new gateway, Azure creates the default workspace. Terraform reads its policies during the same apply. If it finds an unrelated policy, Terraform stops before writing the budget. Only the gateway budget and its same-tenant overrides can be replaced.
 - An override file is a JSON array. Each entry has exactly `type` (`user` or `group`), `object_id` (a GUID, unique in the file), and `amount` (a positive whole number). See [`shared/cost-overrides.example.json`](../shared/cost-overrides.example.json).
 - Terraform reads each group with its transitive members. If a person is in more than one group, the first group in the file wins. An entry of type `user` wins over any group.
 - The group lookup uses the `azuread` provider, so the account that runs Terraform must be able to read those groups.

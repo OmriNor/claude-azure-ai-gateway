@@ -7,7 +7,7 @@ mode                  = "ha"
 create_resource_group = false
 resource_group_id     = "REPLACE-full-resource-group-arm-id"
 gateway_name          = "REPLACE-gateway-name"
-# Apply optional workspace budgets separately, after gateway creation.
+# Optional from the first deployment. Each gateway tracks its own budget per identity.
 cost_limit = null
 
 outbound_audience   = "https://cognitiveservices.azure.com/"
